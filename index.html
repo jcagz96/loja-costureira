@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Linha &amp; Ponto — Cortinados, Almofadas e Vestidos Feitos à Mão</title>
+<meta name="description" content="Loja online de costura artesanal: cortinados em onda ao metro, almofadas quadradas 90×90 cm com padrões à escolha e vestidos de criança para 2 e 3 anos.">
+<style>
+  :root{
+    --creme:#faf5ec; --papel:#fffdf8; --tinta:#3d2c22; --suave:#7a6555;
+    --terracota:#b45f3f; --terracota-esc:#96492c; --salvia:#7d8b6a; --areia:#ead9c2;
+    --linha:#e4d5bf; --raio:18px; --sombra:0 14px 34px rgba(80,52,30,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--creme);color:var(--tinta);line-height:1.55}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  /* ---------- cabeçalho ---------- */
+  header{position:sticky;top:0;z-index:40;background:rgba(250,245,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+  .nav{display:flex;align-items:center;gap:26px;padding:14px 0}
+  .logo{font-family:Georgia,serif;font-size:1.35rem;text-decoration:none}
+  .logo em{color:var(--terracota);font-style:normal}
+  .logo small{display:block;font-family:"Segoe UI",sans-serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--suave)}
+  nav.links{display:flex;gap:20px;margin-left:auto}
+  nav.links a{text-decoration:none;font-size:.95rem;color:var(--suave)}
+  nav.links a:hover{color:var(--terracota-esc)}
+  .btn{display:inline-block;border:0;cursor:pointer;background:var(--terracota);color:#fff;padding:12px 22px;border-radius:999px;font-size:1rem;font-weight:600;transition:.2s;text-decoration:none}
+  .btn:hover{background:var(--terracota-esc);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--terracota-esc);border:1.5px solid var(--terracota)}
+  .btn.ghost:hover{background:#f6e7d8}
+  .cart-btn{position:relative;background:var(--papel);border:1.5px solid var(--linha);border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:600}
+  .cart-count{position:absolute;top:-7px;right:-5px;background:var(--terracota);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.78rem;padding:0 5px}
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .hero .kicker{letter-spacing:.24em;text-transform:uppercase;font-size:.75rem;color:var(--salvia);font-weight:700}
+  .hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);margin:12px 0 16px}
+  .hero h1 em{color:var(--terracota)}
+  .hero p{color:var(--suave);font-size:1.08rem;max-width:34rem}
+  .hero .acoes{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .hero .selos{display:flex;gap:22px;margin-top:30px;color:var(--suave);font-size:.9rem;flex-wrap:wrap}
+  .hero .selos b{color:var(--tinta)}
+  .cortina{border-radius:26px;overflow:hidden;box-shadow:var(--sombra);background:linear-gradient(180deg,#f3e3cb,#e8d2b2);padding:26px 26px 0}
+  .calha{height:8px;border-radius:99px;background:#8a6a4f;margin-bottom:6px;position:relative}
+  .calha::before,.calha::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#8a6a4f;transform:translateY(-50%)}
+  .calha::before{left:-6px}.calha::after{right:-6px}
+  .ondas{display:flex;height:330px}
+  .ondas i{flex:1;background:linear-gradient(90deg,#d9b98c,#f4e6cf 45%,#cfa878);border-radius:0 0 60px 60px/0 0 26px 26px}
+  .ondas i:nth-child(even){background:linear-gradient(90deg,#c9a26f,#ecd9ba 45%,#bd9259)}
+  .cortina figcaption{padding:16px 4px 20px;color:var(--suave);font-size:.92rem}
+  /* ---------- secções ---------- */
+  section{padding:52px 0}
+  .sec-cab{max-width:42rem;margin-bottom:30px}
+  .sec-cab .kicker{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:var(--salvia);font-weight:700}
+  .sec-cab h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:8px 0}
+  .sec-cab p{color:var(--suave)}
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .passo{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:24px}
+  .passo .num{width:38px;height:38px;border-radius:50%;background:var(--areia);display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;color:var(--terracota-esc);margin-bottom:12px}
+  .passo p{color:var(--suave);font-size:.95rem}
+  /* ---------- produtos ---------- */
+  .produto{background:var(--papel);border:1px solid var(--linha);border-radius:26px;padding:30px;display:grid;grid-template-columns:.92fr 1.08fr;gap:36px;margin-bottom:26px;box-shadow:0 6px 22px rgba(80,52,30,.06)}
+  .produto .visual{border-radius:18px;min-height:320px;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+  .preco-tag{position:absolute;top:16px;left:16px;background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;color:var(--terracota-esc);box-shadow:0 4px 14px rgba(80,52,30,.15)}
+  .produto h3{font-size:1.7rem;margin-bottom:8px}
+  .produto .desc{color:var(--suave);margin-bottom:20px}
+  .campo{margin-bottom:18px}
+  .campo label{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px}
+  .campo input[type=number],.campo select{width:100%;padding:12px 14px;border:1.5px solid var(--linha);border-radius:12px;font-size:1rem;background:#fff;color:var(--tinta)}
+  .dois{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .opcoes{display:flex;gap:10px;flex-wrap:wrap}
+  .opcao{border:1.5px solid var(--linha);background:#fff;border-radius:14px;padding:8px;cursor:pointer;text-align:center;width:96px;transition:.15s}
+  .opcao:hover{border-color:var(--terracota)}
+  .opcao.sel{border-color:var(--terracota);box-shadow:0 0 0 2px #efc9b4}
+  .opcao .amostra{height:52px;border-radius:9px;margin-bottom:6px;border:1px solid rgba(0,0,0,.06)}
+  .opcao span{font-size:.78rem;display:block;line-height:1.25}
+  .opcao b{font-size:.82rem;color:var(--terracota-esc)}
+  .pilulas{display:flex;gap:10px}
+  .pilula{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:10px 20px;cursor:pointer;font-weight:600}
+  .pilula.sel{background:var(--terracota);color:#fff;border-color:var(--terracota)}
+  .total-linha{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px dashed var(--linha);padding-top:18px;margin-top:4px;flex-wrap:wrap}
+  .total-linha .valor{font-family:Georgia,serif;font-size:1.7rem}
+  .total-linha .nota{color:var(--suave);font-size:.85rem}
+  .check{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:500}
+  .check input{width:19px;height:19px;accent-color:var(--terracota)}
+  /* visuais dos produtos */
+  .vis-cortina{background:linear-gradient(180deg,#f6ead6,#ecd8b8)}
+  .mini-ondas{display:flex;width:78%;height:250px}
+  .mini-ondas i{flex:1;background:linear-gradient(90deg,#d9b98c,#f7ecd8 45%,#cfa878);border-radius:0 0 44px 44px/0 0 20px 20px}
+  .vis-almofada{background:linear-gradient(160deg,#eef0e4,#dde3cd)}
+  .almofada{width:240px;height:240px;border-radius:34px;box-shadow:0 22px 34px rgba(80,52,30,.22),inset 0 0 0 6px rgba(255,255,255,.35);transition:.25s}
+  .vis-vestido{background:linear-gradient(160deg,#fbeef0,#f6dbe0)}
+  .vestido{width:190px;height:250px;position:relative;transition:.25s;clip-path:polygon(38% 0,62% 0,68% 16%,86% 100%,14% 100%,32% 16%)}
+  .vestido::after{content:"";position:absolute;left:0;right:0;top:17%;height:12px;background:rgba(255,255,255,.75)}
+  /* padrões */
+  .p-floral{background:radial-gradient(circle at 22% 30%,#e58aa5 0 9%,transparent 10%),radial-gradient(circle at 68% 18%,#d96b8b 0 8%,transparent 9%),radial-gradient(circle at 45% 62%,#e58aa5 0 10%,transparent 11%),radial-gradient(circle at 82% 74%,#c95d7e 0 8%,transparent 9%),radial-gradient(circle at 14% 84%,#d96b8b 0 7%,transparent 8%),#fdf3e3}
+  .p-riscas{background:repeating-linear-gradient(90deg,#7d9bbd 0 16px,#f4f7fa 16px 32px)}
+  .p-xadrez{background:repeating-linear-gradient(0deg,rgba(180,95,63,.55) 0 18px,transparent 18px 36px),repeating-linear-gradient(90deg,rgba(180,95,63,.55) 0 18px,transparent 18px 36px),#f8ead9}
+  .p-botanico{background:radial-gradient(ellipse 16px 30px at 26% 34%,#7d8b6a 60%,transparent 61%),radial-gradient(ellipse 14px 26px at 66% 58%,#93a37c 60%,transparent 61%),radial-gradient(ellipse 12px 22px at 44% 82%,#6b7c58 60%,transparent 61%),radial-gradient(ellipse 12px 22px at 84% 22%,#7d8b6a 60%,transparent 61%),#f2f0e2}
+  .p-geometrico{background:repeating-linear-gradient(45deg,#d9a441 0 14px,#f3dfae 14px 28px,#b45f3f 28px 42px,#f3dfae 42px 56px)}
+  .p-linho{background:repeating-linear-gradient(0deg,#e6d7bd 0 3px,#dcc7a4 3px 6px),repeating-linear-gradient(90deg,#e6d7bd 0 3px,#dcc7a4 3px 6px)}
+  .p-vichy{background:repeating-linear-gradient(0deg,rgba(125,155,189,.5) 0 16px,transparent 16px 32px),repeating-linear-gradient(90deg,rgba(125,155,189,.5) 0 16px,transparent 16px 32px),#fff}
+  .p-cerejas{background:radial-gradient(circle at 30% 36%,#c0392b 0 7%,transparent 8%),radial-gradient(circle at 40% 28%,#a93226 0 6%,transparent 7%),radial-gradient(circle at 72% 68%,#c0392b 0 7%,transparent 8%),radial-gradient(circle at 82% 58%,#a93226 0 6%,transparent 7%),#fff8ee}
+  .p-poas{background:radial-gradient(circle,#d9a441 22%,transparent 23%) 0 0/44px 44px,radial-gradient(circle,#b45f3f 22%,transparent 23%) 22px 22px/44px 44px,#fdf6e9}
+  .p-flores-rosa{background:radial-gradient(circle at 26% 26%,#ef9db8 0 10%,transparent 11%),radial-gradient(circle at 72% 48%,#e57f9f 0 9%,transparent 10%),radial-gradient(circle at 40% 78%,#ef9db8 0 10%,transparent 11%),#fff2f5}
+  /* sobre + faq */
+  .sobre{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .sobre .foto{border-radius:26px;min-height:300px;background:radial-gradient(circle at 30% 30%,#f3dfae,transparent 55%),linear-gradient(150deg,#e8d2b2,#cfa878);display:grid;place-items:center;font-size:5rem}
+  details{background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--suave);margin-top:8px}
+  footer{border-top:1px solid var(--linha);padding:36px 0 46px;color:var(--suave);font-size:.94rem}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  /* ---------- carrinho ---------- */
+  .veu{position:fixed;inset:0;background:rgba(50,32,20,.45);opacity:0;pointer-events:none;transition:.25s;z-index:50}
+  .veu.aberto{opacity:1;pointer-events:auto}
+  .gaveta{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--papel);z-index:60;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(80,52,30,.2)}
+  .gaveta.aberta{transform:none}
+  .gaveta header{position:static;background:none;border-bottom:1px solid var(--linha);padding:20px 22px;display:flex;justify-content:space-between;align-items:center}
+  .fechar{background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--suave)}
+  .itens{flex:1;overflow:auto;padding:18px 22px}
+  .item{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px dashed var(--linha)}
+  .item b{display:block}
+  .item small{color:var(--suave);display:block}
+  .item .remover{background:none;border:0;color:var(--terracota);cursor:pointer;font-size:.85rem;padding:0}
+  .vazio{color:var(--suave);text-align:center;padding:44px 10px}
+  .resumo{border-top:1px solid var(--linha);padding:18px 22px}
+  .resumo .linha{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--suave)}
+  .resumo .linha.total{color:var(--tinta);font-weight:700;font-size:1.15rem}
+  .resumo .btn{width:100%;margin-top:12px}
+  /* checkout */
+  .modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(50,32,20,.5);padding:18px}
+  .modal.aberto{display:grid}
+  .caixa{background:var(--papel);border-radius:24px;max-width:520px;width:100%;padding:30px;max-height:92dvh;overflow:auto}
+  .caixa h3{font-size:1.5rem;margin-bottom:6px}
+  .caixa p{color:var(--suave);margin-bottom:18px}
+  .caixa .campo input,.caixa .campo textarea{width:100%;padding:12px 14px;border:1.5px solid var(--linha);border-radius:12px;font-size:1rem;font-family:inherit}
+  .sucesso{text-align:center;padding:14px 0}
+  .sucesso .visto{width:72px;height:72px;border-radius:50%;background:#e4ecd8;color:#5c7048;display:grid;place-items:center;font-size:2rem;margin:0 auto 16px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--tinta);color:#fff;padding:13px 24px;border-radius:999px;z-index:80;transition:.3s;opacity:0;font-weight:600}
+  .toast.mostra{transform:translate(-50%,0);opacity:1}
+  @media(max-width:900px){
+    .hero,.produto,.sobre{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    nav.links{display:none}
+    .produto{padding:22px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Linha <em>&amp;</em> Ponto<small>Atelier de costura</small></a>
+    <nav class="links">
+      <a href="#cortinados">Cortinados</a>
+      <a href="#almofadas">Almofadas</a>
+      <a href="#vestidos">Vestidos de criança</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <button class="cart-btn" id="abrirCarrinho" aria-label="Abrir carrinho">🧺 Carrinho<span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="kicker">Feito à mão, à sua medida</p>
+      <h1>Cortinados, almofadas e vestidos <em>costurados um a um</em></h1>
+      <p>Cada peça é confecionada no atelier depois da sua encomenda: cortinados em onda vendidos ao metro, almofadas quadradas de 90×90 cm nos padrões que escolher e vestidos de criança para os 2 e 3 anos.</p>
+      <div class="acoes">
+        <a class="btn" href="#cortinados">Ver produtos</a>
+        <a class="btn ghost" href="#como-funciona">Como funciona</a>
+      </div>
+      <div class="selos">
+        <span>✂️ <b>Feito por encomenda</b></span>
+        <span>📏 <b>À medida</b> da sua janela</span>
+        <span>🚚 Portes grátis acima de 75&nbsp;€</span>
+      </div>
+    </div>
+    <figure class="cortina" aria-hidden="true">
+      <div class="calha"></div>
+      <div class="ondas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <figcaption>Cortinado em onda — o caimento regular e elegante das calhas modernas, confecionado ao metro.</figcaption>
+    </figure>
+  </div>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="sec-cab">
+      <p class="kicker">Como funciona</p>
+      <h2>Da medida à entrega, em três passos</h2>
+    </div>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><h3>Meça e escolha</h3><p>Meça a largura da calha ou do varão, escolha o tecido e o padrão. A calculadora de cada produto mostra logo o preço final.</p></div>
+      <div class="passo"><div class="num">2</div><h3>Costuramos para si</h3><p>A sua peça entra na fila do atelier e é confecionada à mão, com acabamentos reforçados. Prazo habitual: 7 a 12 dias úteis.</p></div>
+      <div class="passo"><div class="num">3</div><h3>Receba em casa</h3><p>Enviamos para todo o país, com portes grátis em encomendas acima de 75&nbsp;€. Pagamento por MB&nbsp;WAY ou transferência após confirmação.</p></div>
+    </div>
+  </section>
+
+  <!-- CORTINADOS -->
+  <section id="cortinados">
+    <div class="sec-cab">
+      <p class="kicker">Produto 01</p>
+      <h2>Cortinados em onda, ao metro</h2>
+      <p>O sistema de onda cria pregas regulares e profundas, ideais para calha. O preço é por metro de tecido confecionado; para o efeito de onda usamos o dobro da largura da calha.</p>
+    </div>
+    <article class="produto">
+      <div class="visual vis-cortina">
+        <span class="preco-tag">desde 24,90&nbsp;€/metro</span>
+        <div class="mini-ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div>
+        <h3>Cortinado em onda à medida</h3>
+        <p class="desc">Inclui fita de onda, ganchos e bainha. Escolha o tecido, indique as medidas e nós tratamos do resto.</p>
+        <div class="campo">
+          <label>Tecido (preço por metro)</label>
+          <div class="opcoes" id="tecidos"></div>
+        </div>
+        <div class="dois">
+          <div class="campo">
+            <label for="largura">Largura da calha (m)</label>
+            <input type="number" id="largura" min="0.5" max="8" step="0.1" value="2">
+          </div>
+          <div class="campo">
+            <label for="altura">Altura do cortinado (m)</label>
+            <input type="number" id="altura" min="0.5" max="3.2" step="0.05" value="2.5">
+          </div>
+        </div>
+        <div class="campo">
+          <label class="check"><input type="checkbox" id="forro"> Adicionar forro blackout (+9,90&nbsp;€/metro)</label>
+        </div>
+        <div class="total-linha">
+          <div>
+            <div class="valor" id="cortinaTotal">—</div>
+            <div class="nota" id="cortinaNota"></div>
+          </div>
+          <button class="btn" id="addCortina">Adicionar ao carrinho</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ALMOFADAS -->
+  <section id="almofadas">
+    <div class="sec-cab">
+      <p class="kicker">Produto 02</p>
+      <h2>Almofadas quadradas 90×90 cm</h2>
+      <p>Almofadas grandes de chão e de sofá, com fecho invisível e capa lavável. Escolha o padrão — a pré-visualização muda consigo.</p>
+    </div>
+    <article class="produto">
+      <div class="visual vis-almofada">
+        <span class="preco-tag">39,00&nbsp;€</span>
+        <div class="almofada p-floral" id="almofadaVisual" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h3>Almofada 90×90 cm</h3>
+        <p class="desc">Capa em tecido resistente com fecho invisível. Enchimento de fibra siliconada opcional, hipoalergénico e com boa recuperação de forma.</p>
+        <div class="campo">
+          <label>Padrão</label>
+          <div class="opcoes" id="padroesAlmofada"></div>
+        </div>
+        <div class="campo">
+          <label class="check"><input type="checkbox" id="enchimento" checked> Incluir enchimento (+12,00&nbsp;€)</label>
+        </div>
+        <div class="campo" style="max-width:170px">
+          <label for="qtdAlmofada">Quantidade</label>
+          <input type="number" id="qtdAlmofada" min="1" max="20" step="1" value="1">
+        </div>
+        <div class="total-linha">
+          <div>
+            <div class="valor" id="almofadaTotal">—</div>
+            <div class="nota">Capa 39,00&nbsp;€ · enchimento opcional 12,00&nbsp;€</div>
+          </div>
+          <button class="btn" id="addAlmofada">Adicionar ao carrinho</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- VESTIDOS -->
+  <section id="vestidos">
+    <div class="sec-cab">
+      <p class="kicker">Produto 03</p>
+      <h2>Vestidos de criança, 2 e 3 anos</h2>
+      <p>Vestidos leves em algodão, com botões atrás e saia rodada para brincar à vontade. Feitos à mão, um de cada vez.</p>
+    </div>
+    <article class="produto">
+      <div class="visual vis-vestido">
+        <span class="preco-tag">desde 34,00&nbsp;€</span>
+        <div class="vestido p-flores-rosa" id="vestidoVisual" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h3>Vestido de criança</h3>
+        <p class="desc">100% algodão, costuras interiores rematadas para não irritar a pele. Lavável à máquina a 30&nbsp;°C.</p>
+        <div class="campo">
+          <label>Tamanho</label>
+          <div class="pilulas" id="tamanhos"></div>
+        </div>
+        <div class="campo">
+          <label>Padrão</label>
+          <div class="opcoes" id="padroesVestido"></div>
+        </div>
+        <div class="campo" style="max-width:170px">
+          <label for="qtdVestido">Quantidade</label>
+          <input type="number" id="qtdVestido" min="1" max="10" step="1" value="1">
+        </div>
+        <div class="total-linha">
+          <div>
+            <div class="valor" id="vestidoTotal">—</div>
+            <div class="nota" id="vestidoNota"></div>
+          </div>
+          <button class="btn" id="addVestido">Adicionar ao carrinho</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="sobre">
+      <div class="foto" aria-hidden="true">🧵</div>
+      <div>
+        <div class="sec-cab" style="margin-bottom:14px">
+          <p class="kicker">O atelier</p>
+          <h2>Costura com tempo, como antigamente</h2>
+        </div>
+        <p style="color:var(--suave)">Sou costureira há mais de vinte anos e este atelier nasceu das encomendas das vizinhas: um cortinado aqui, uma almofada acolá, um vestido para a neta. Hoje continuo a fazer o mesmo, peça a peça, com tecidos escolhidos a dedo e acabamentos que duram.</p>
+        <p style="color:var(--suave);margin-top:12px">Se tiver uma ideia diferente — outro tecido, outra medida, um arranjo — fale comigo. O que não estiver na loja, provavelmente também se cose.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-cab">
+      <p class="kicker">Perguntas frequentes</p>
+      <h2>Antes de encomendar</h2>
+    </div>
+    <details><summary>Como meço a janela para o cortinado em onda?</summary><p>Meça a largura total da calha (de ponta a ponta) e a altura desde a calha até onde quer que o cortinado termine. Para o efeito de onda confecionamos com o dobro da largura, e a calculadora já faz essa conta por si.</p></details>
+    <details><summary>Qual é o prazo de confeção e entrega?</summary><p>Entre 7 e 12 dias úteis, conforme a fila do atelier. Confirmamos o prazo exato por email antes de começar a cortar o tecido.</p></details>
+    <details><summary>Como pago?</summary><p>Depois de submeter a encomenda, enviamos os dados para pagamento por MB&nbsp;WAY ou transferência. Só começamos a confeção após a confirmação do pagamento.</p></details>
+    <details><summary>Posso devolver uma peça feita à medida?</summary><p>Peças personalizadas (cortinados à medida e padrões escolhidos) não são devolvíveis, salvo defeito de confeção — nesse caso arranjamos ou refazemos sem custos.</p></details>
+    <details><summary>Fazem outros tamanhos de almofada ou vestido?</summary><p>Sim, por encomenda especial. Envie-nos uma mensagem com as medidas e damos-lhe orçamento sem compromisso.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong class="serif" style="color:var(--tinta)">Linha &amp; Ponto</strong><br>Atelier de costura artesanal</div>
+    <div>Encomendas: <a href="mailto:ola@linhaeponto.pt">ola@linhaeponto.pt</a><br>Seg–Sex, 9h–18h</div>
+    <div>Portes grátis acima de 75&nbsp;€<br>Feito à mão em Portugal</div>
+  </div>
+</footer>
+
+<!-- CARRINHO -->
+<div class="veu" id="veu"></div>
+<aside class="gaveta" id="gaveta" aria-label="Carrinho de compras">
+  <header><h3 class="serif" style="font-size:1.35rem">O seu carrinho</h3><button class="fechar" id="fecharCarrinho" aria-label="Fechar">×</button></header>
+  <div class="itens" id="itensCarrinho"></div>
+  <div class="resumo">
+    <div class="linha"><span>Subtotal</span><span id="subtotal">0,00&nbsp;€</span></div>
+    <div class="linha"><span>Portes</span><span id="portes">—</span></div>
+    <div class="linha total"><span>Total</span><span id="total">0,00&nbsp;€</span></div>
+    <button class="btn" id="finalizar">Finalizar encomenda</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT -->
+<div class="modal" id="modal">
+  <div class="caixa" id="caixaCheckout">
+    <h3>Finalizar encomenda</h3>
+    <p>Deixe os seus dados e confirmamos por email o prazo e o pagamento (MB&nbsp;WAY ou transferência).</p>
+    <form id="formCheckout">
+      <div class="campo"><label for="nome">Nome completo</label><input id="nome" required autocomplete="name"></div>
+      <div class="campo"><label for="email">Email</label><input id="email" type="email" required autocomplete="email"></div>
+      <div class="campo"><label for="morada">Morada de entrega</label><input id="morada" required autocomplete="street-address"></div>
+      <div class="dois">
+        <div class="campo"><label for="cp">Código postal</label><input id="cp" required placeholder="0000-000" autocomplete="postal-code"></div>
+        <div class="campo"><label for="localidade">Localidade</label><input id="localidade" required autocomplete="address-level2"></div>
+      </div>
+      <div class="campo"><label for="notas">Notas (opcional)</label><textarea id="notas" rows="2" placeholder="Ex.: tecido igual ao da última encomenda…"></textarea></div>
+      <div class="resumo" style="border:0;padding:6px 0 0">
+        <div class="linha total"><span>Total a pagar</span><span id="totalCheckout">0,00&nbsp;€</span></div>
+        <button class="btn" type="submit">Enviar encomenda</button>
+        <button class="btn ghost" type="button" id="cancelarCheckout" style="margin-top:10px">Continuar a ver a loja</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast">Adicionado ao carrinho ✓</div>
+
+<script>
+const eur = v => v.toLocaleString("pt-PT",{style:"currency",currency:"EUR"});
+
+/* ---------- dados ---------- */
+const TECIDOS = [
+  {id:"linho",   nome:"Linho lavado areia",      preco:29.90, classe:"p-linho"},
+  {id:"algodao", nome:"Algodão orgânico cru",    preco:24.90, classe:"p-vichy"},
+  {id:"blackout",nome:"Blackout marfim",         preco:34.90, classe:"p-poas"},
+  {id:"veludo",  nome:"Veludo verde sálvia",     preco:39.90, classe:"p-botanico"},
+];
+const PADROES_ALMOFADA = [
+  {id:"floral",    nome:"Floral campestre",   classe:"p-floral"},
+  {id:"riscas",    nome:"Riscas azuis",       classe:"p-riscas"},
+  {id:"xadrez",    nome:"Xadrez terracota",   classe:"p-xadrez"},
+  {id:"botanico",  nome:"Botânico verde",     classe:"p-botanico"},
+  {id:"geometrico",nome:"Geométrico mostarda",classe:"p-geometrico"},
+  {id:"linho",     nome:"Liso linho",         classe:"p-linho"},
+];
+const TAMANHOS = [
+  {id:"2anos", nome:"2 anos", preco:34},
+  {id:"3anos", nome:"3 anos", preco:36},
+];
+const PADROES_VESTIDO = [
+  {id:"flores", nome:"Flores rosa",  classe:"p-flores-rosa"},
+  {id:"vichy",  nome:"Vichy azul",   classe:"p-vichy"},
+  {id:"cerejas",nome:"Cerejas",      classe:"p-cerejas"},
+  {id:"poas",   nome:"Poás mostarda",classe:"p-poas"},
+];
+const PRECO_ALMOFADA = 39, PRECO_ENCHIMENTO = 12, PRECO_FORRO = 9.90, PORTES = 4.90, PORTES_GRATIS = 75;
+
+const sel = { tecido: TECIDOS[0], padraoAlmofada: PADROES_ALMOFADA[0], tamanho: TAMANHOS[0], padraoVestido: PADROES_VESTIDO[0] };
+let carrinho = [];
+
+/* ---------- construção das opções ---------- */
+function montarOpcoes(elId, itens, chave, aoEscolher, mostrarPreco){
+  const el = document.getElementById(elId);
+  itens.forEach(item=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opcao" + (sel[chave] === item ? " sel" : "");
+    b.innerHTML = `<div class="amostra ${item.classe}"></div><span>${item.nome}</span>` +
+      (mostrarPreco ? `<b>${eur(item.preco)}/m</b>` : "");
+    b.onclick = ()=>{
+      sel[chave] = item;
+      el.querySelectorAll(".opcao").forEach(o=>o.classList.remove("sel"));
+      b.classList.add("sel");
+      aoEscolher && aoEscolher(item);
+    };
+    el.appendChild(b);
+  });
+}
+montarOpcoes("tecidos", TECIDOS, "tecido", atualizarCortina, true);
+montarOpcoes("padroesAlmofada", PADROES_ALMOFADA, "padraoAlmofada", item=>{
+  document.getElementById("almofadaVisual").className = "almofada " + item.classe;
+});
+montarOpcoes("padroesVestido", PADROES_VESTIDO, "padraoVestido", item=>{
+  document.getElementById("vestidoVisual").className = "vestido " + item.classe;
+});
+const elTamanhos = document.getElementById("tamanhos");
+TAMANHOS.forEach(t=>{
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "pilula" + (sel.tamanho === t ? " sel" : "");
+  b.textContent = `${t.nome} · ${eur(t.preco)}`;
+  b.onclick = ()=>{
+    sel.tamanho = t;
+    elTamanhos.querySelectorAll(".pilula").forEach(p=>p.classList.remove("sel"));
+    b.classList.add("sel");
+    atualizarVestido();
+  };
+  elTamanhos.appendChild(b);
+});
+
+/* ---------- cálculos ---------- */
+const $ = id => document.getElementById(id);
+function metrosCortina(){
+  const largura = Math.max(0.5, parseFloat($("largura").value) || 0);
+  return { largura, tecido: largura * 2 }; // onda = dobro da largura
+}
+function precoCortina(){
+  const { tecido } = metrosCortina();
+  const porMetro = sel.tecido.preco + ($("forro").checked ? PRECO_FORRO : 0);
+  return tecido * porMetro;
+}
+function atualizarCortina(){
+  const { largura, tecido } = metrosCortina();
+  const altura = parseFloat($("altura").value) || 0;
+  $("cortinaTotal").textContent = eur(precoCortina());
+  $("cortinaNota").textContent =
+    `${tecido.toLocaleString("pt-PT")} m de tecido para calha de ${largura.toLocaleString("pt-PT")} m × ${altura.toLocaleString("pt-PT")} m de altura · ${eur(sel.tecido.preco)}/metro` +
+    ($("forro").checked ? ` + forro ${eur(PRECO_FORRO)}/metro` : "");
+}
+function precoAlmofada(){
+  const qtd = Math.max(1, parseInt($("qtdAlmofada").value) || 1);
+  return qtd * (PRECO_ALMOFADA + ($("enchimento").checked ? PRECO_ENCHIMENTO : 0));
+}
+function atualizarAlmofada(){ $("almofadaTotal").textContent = eur(precoAlmofada()); }
+function precoVestido(){
+  const qtd = Math.max(1, parseInt($("qtdVestido").value) || 1);
+  return qtd * sel.tamanho.preco;
+}
+function atualizarVestido(){
+  $("vestidoTotal").textContent = eur(precoVestido());
+  $("vestidoNota").textContent = `${sel.tamanho.nome} · ${eur(sel.tamanho.preco)} por vestido`;
+}
+["largura","altura","forro"].forEach(id=>$(id).addEventListener("input", atualizarCortina));
+["qtdAlmofada","enchimento"].forEach(id=>$(id).addEventListener("input", atualizarAlmofada));
+$("qtdVestido").addEventListener("input", atualizarVestido);
+atualizarCortina(); atualizarAlmofada(); atualizarVestido();
+
+/* ---------- carrinho ---------- */
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("mostra");
+  setTimeout(()=>t.classList.remove("mostra"), 2200);
+}
+function adicionar(item){
+  carrinho.push(item);
+  desenharCarrinho();
+  toast("Adicionado ao carrinho ✓");
+}
+$("addCortina").onclick = ()=>{
+  const { largura, tecido } = metrosCortina();
+  adicionar({
+    nome: "Cortinado em onda à medida",
+    detalhe: `${sel.tecido.nome} · calha ${largura.toLocaleString("pt-PT")} m × altura ${($("altura").value).toLocaleString()} m · ${tecido.toLocaleString("pt-PT")} m de tecido` + ($("forro").checked ? " · com forro blackout" : ""),
+    preco: precoCortina()
+  });
+};
+$("addAlmofada").onclick = ()=>{
+  const qtd = Math.max(1, parseInt($("qtdAlmofada").value) || 1);
+  adicionar({
+    nome: `Almofada 90×90 cm × ${qtd}`,
+    detalhe: `Padrão ${sel.padraoAlmofada.nome}` + ($("enchimento").checked ? " · com enchimento" : " · só capa"),
+    preco: precoAlmofada()
+  });
+};
+$("addVestido").onclick = ()=>{
+  const qtd = Math.max(1, parseInt($("qtdVestido").value) || 1);
+  adicionar({
+    nome: `Vestido de criança ${sel.tamanho.nome} × ${qtd}`,
+    detalhe: `Padrão ${sel.padraoVestido.nome}`,
+    preco: precoVestido()
+  });
+};
+function totais(){
+  const subtotal = carrinho.reduce((s,i)=>s+i.preco,0);
+  const portes = carrinho.length === 0 ? 0 : (subtotal >= PORTES_GRATIS ? 0 : PORTES);
+  return { subtotal, portes, total: subtotal + portes };
+}
+function desenharCarrinho(){
+  $("cartCount").textContent = carrinho.length;
+  const caixa = $("itensCarrinho");
+  if (!carrinho.length){
+    caixa.innerHTML = `<div class="vazio">🧺<br>O carrinho está vazio.<br>Escolha uma peça e ela aparece aqui.</div>`;
+  } else {
+    caixa.innerHTML = "";
+    carrinho.forEach((item, i)=>{
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = `<div><b>${item.nome}</b><small>${item.detalhe}</small>
+        <button class="remover">Remover</button></div><strong>${eur(item.preco)}</strong>`;
+      div.querySelector(".remover").onclick = ()=>{ carrinho.splice(i,1); desenharCarrinho(); };
+      caixa.appendChild(div);
+    });
+  }
+  const t = totais();
+  $("subtotal").textContent = eur(t.subtotal);
+  $("portes").textContent = carrinho.length === 0 ? "—" : (t.portes === 0 ? "Grátis" : eur(t.portes));
+  $("total").textContent = eur(t.total);
+  $("totalCheckout").textContent = eur(t.total);
+}
+desenharCarrinho();
+
+/* gaveta + checkout */
+function abrirCarrinho(abrir){
+  $("gaveta").classList.toggle("aberta", abrir);
+  $("veu").classList.toggle("aberto", abrir);
+}
+$("abrirCarrinho").onclick = ()=>abrirCarrinho(true);
+$("fecharCarrinho").onclick = ()=>abrirCarrinho(false);
+$("veu").onclick = ()=>abrirCarrinho(false);
+$("finalizar").onclick = ()=>{
+  if (!carrinho.length){ toast("O carrinho está vazio"); return; }
+  abrirCarrinho(false);
+  $("modal").classList.add("aberto");
+};
+$("cancelarCheckout").onclick = ()=>$("modal").classList.remove("aberto");
+$("formCheckout").onsubmit = e=>{
+  e.preventDefault();
+  const numero = "LP-" + Math.floor(1000 + Math.random()*9000);
+  const nome = $("nome").value.trim().split(" ")[0];
+  $("caixaCheckout").innerHTML = `
+    <div class="sucesso">
+      <div class="visto">✓</div>
+      <h3>Obrigada, ${nome}!</h3>
+      <p>A sua encomenda <strong>${numero}</strong> foi registada no valor de <strong>${eur(totais().total)}</strong>.<br>
+      Vamos confirmar por email o prazo de confeção e os dados para pagamento por MB&nbsp;WAY ou transferência.</p>
+      <button class="btn" onclick="location.reload()">Voltar à loja</button>
+    </div>`;
+  carrinho = [];
+};
+</script>
+</body>
+</html>
